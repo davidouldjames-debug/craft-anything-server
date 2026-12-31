@@ -16,7 +16,8 @@ RUN if [ -f /ctx/craft-anything-cli ]; then \
 FROM python:3.12-slim
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates git curl chromium && rm -rf /var/lib/apt/lists/*
-ENV CRAFT_CHROMIUM=/usr/bin/chromium
+RUN printf '#!/bin/sh\nexec /usr/bin/chromium --no-sandbox --disable-dev-shm-usage --disable-gpu --no-crashpad "$@"\n' > /usr/local/bin/chromium-wrap && chmod +x /usr/local/bin/chromium-wrap
+ENV CRAFT_CHROMIUM=/usr/local/bin/chromium-wrap
 WORKDIR /app
 COPY --from=builder /usr/local/bin/craft-anything-cli /app/craft-anything-cli
 COPY server.py /app/server.py
