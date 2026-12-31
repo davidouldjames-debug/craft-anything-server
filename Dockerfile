@@ -23,3 +23,5 @@ COPY server.py /app/server.py
 ENV CRAFT_CLI=/app/craft-anything-cli CRAFT_PROJECTS=/app/projects PORT=8787
 EXPOSE 8787
 CMD ["python3", "/app/server.py"]
+RUN useradd -m app && mkdir -p /app/projects && chown -R app:app /app
+USER app
